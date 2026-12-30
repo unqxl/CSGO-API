@@ -84,15 +84,3 @@ jobs:
         run: gh workflow run deploy.yml
         env:
           GH_TOKEN: ${{ github.token }}
-
-      - name: Update counter-strike-items
-        if: steps.commit.outputs.changes_detected == 'true'
-        run: gh api repos/ByMykel/counter-strike-items/dispatches -f event_type=csgo-api-updated
-        env:
-          GH_TOKEN: ${{ secrets.PAT_TOKEN }}
-
-      - name: Update cs2-inventory-resolver
-        if: steps.commit.outputs.changes_detected == 'true'
-        run: gh api repos/ByMykel/cs2-inventory-resolver/dispatches -f event_type=csgo-api-updated
-        env:
-          GH_TOKEN: ${{ secrets.PAT_TOKEN }}
