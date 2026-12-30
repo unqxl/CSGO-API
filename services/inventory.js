@@ -18,6 +18,7 @@ const formatInventoryData = ({
     stickerSlabs,
     tools,
     pets,
+    baseWeapons,
 }) => {
     const items = {};
 
@@ -86,18 +87,13 @@ const formatInventoryData = ({
     });
 
     musicKits.forEach(musicKit => {
-        if (!musicKit.id.includes("_st")) {
-            if (!items["music_kits"]) items["music_kits"] = {};
-            if (!items["music_kits"][musicKit.id.replace("music_kit-", "")])
-                items["music_kits"][musicKit.id.replace("music_kit-", "")] = {};
-
-            items["music_kits"][musicKit.id.replace("music_kit-", "")] = {
-                name: musicKit.name,
-                rarity: musicKit.rarity,
-                marketable: !!musicKit.market_hash_name,
-                image: musicKit.image,
-            };
-        }
+        if (!items["music_kits"]) items["music_kits"] = {};
+        items["music_kits"][musicKit.id.replace("music_kit-", "")] = {
+            name: musicKit.name,
+            rarity: musicKit.rarity,
+            marketable: !!musicKit.market_hash_name,
+            image: musicKit.image,
+        };
     });
 
     keychains.forEach(keychain => {
@@ -162,7 +158,7 @@ const formatInventoryData = ({
 
     tools.forEach(tool => {
         if (!items["tools"]) items["tools"] = {};
-        items["tools"][tool.id.replace("tool-", "")] = {
+        items["tools"][tool.def_index] = {
             name: tool.name,
             rarity: tool.rarity ?? null,
             marketable: !!tool.market_hash_name,
@@ -178,6 +174,17 @@ const formatInventoryData = ({
             rarity: pet.rarity ?? null,
             marketable: false,
             image: pet.image,
+        };
+    });
+
+    baseWeapons.forEach(weapon => {
+        if (weapon.rarity?.id !== "rarity_default_weapon") return;
+        if (!items["base_weapons"]) items["base_weapons"] = {};
+        items["base_weapons"][weapon.def_index] = {
+            name: weapon.name,
+            rarity: weapon.rarity,
+            marketable: false,
+            image: weapon.image,
         };
     });
 
@@ -210,6 +217,7 @@ export const getInventory = async () => {
     const stickerSlabsFilePath = path.join(process.cwd(), `./public/api/${folder}/sticker_slabs.json`);
     const toolsFilePath = path.join(process.cwd(), `./public/api/${folder}/tools.json`);
     const petsFilePath = path.join(process.cwd(), `./public/api/${folder}/pets.json`);
+    const baseWeaponsFilePath = path.join(process.cwd(), `./public/api/${folder}/base_weapons.json`);
 
     try {
         const skins = await waitForFile(skinsFilePath);
@@ -226,6 +234,7 @@ export const getInventory = async () => {
         const stickerSlabs = await waitForFile(stickerSlabsFilePath);
         const tools = await waitForFile(toolsFilePath);
         const pets = await waitForFile(petsFilePath);
+        const baseWeapons = await waitForFile(baseWeaponsFilePath);
         const inventory = formatInventoryData({
             skins,
             crates,
@@ -241,6 +250,7 @@ export const getInventory = async () => {
             stickerSlabs,
             tools,
             pets,
+            baseWeapons,
         });
         saveDataJson(`./public/api/${folder}/inventory.json`, inventory);
     } catch (error) {

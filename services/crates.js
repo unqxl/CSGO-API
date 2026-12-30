@@ -1,7 +1,7 @@
 import { saveDataJson } from "../utils/saveDataJson.js";
 import { $t, $tc, languageData } from "./translations.js";
 import { state } from "./main.js";
-import specialNotes from "../utils/specialNotes.json" with { type: "json" };
+import { getSpecialNotes } from "../utils/specialNotes.js";
 import { getRarityColor } from "../utils/index.js";
 import { getImageUrl } from "../constants.js";
 
@@ -111,11 +111,9 @@ const getMarketHashName = item => {
         return null;
     }
 
-    // Cologne 2026 Capsules are not marketable
-    if (
-        item.prefab?.includes("cologne2026_signature_capsule_prefab") ||
-        item.prefab?.includes("cologne2026_sticker_capsule_prefab")
-    ) {
+    // Capsules bought with Major Credits (Cologne 2026 onwards) can't go on the market.
+    // They all share this placeholder image.
+    if (item.image_inventory?.toLowerCase() === "econ/tournaments/major_credits") {
         return null;
     }
 
@@ -167,7 +165,7 @@ const parseItem = (item, prefabs) => {
                 color: getRarityColor(i.rarity),
             },
         })),
-        special_notes: specialNotes?.[`crate-${item.object_id}`],
+        special_notes: getSpecialNotes(`crate-${item.object_id}`),
         market_hash_name: getMarketHashName(item),
         rental: !!item.attributes["can open for rental"],
         image,

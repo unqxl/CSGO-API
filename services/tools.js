@@ -40,14 +40,14 @@ export const getTools = () => {
         },
         {
             id: "tool-4",
-            name: $t("csgo_removekeychainTool_title"),
-            description: $t("csgo_removekeychaintool_desc"),
+            name: $t("csgo_removekeychaintoolcharges_title"),
+            description: $t("csgo_removekeychaintoolcharges_desc3"),
             image:
-                cdnImages["econ/tools/keychain_remove_tool"] ??
-                getImageUrl("econ/tools/keychain_remove_tool"),
+                cdnImages["econ/tools/keychain_remove_tool_pack"] ??
+                getImageUrl("econ/tools/keychain_remove_tool_pack"),
             def_index: "4950",
             original: {
-                image_inventory: "econ/tools/keychain_remove_tool",
+                image_inventory: "econ/tools/keychain_remove_tool_pack",
             },
         },
         {
@@ -56,8 +56,48 @@ export const getTools = () => {
             description: $t("chicken_feed_desc"),
             image: cdnImages["econ/pets/chicken_feed_bag"] ?? getImageUrl("econ/pets/chicken_feed_bag"),
             def_index: "4949",
+            levels: [1, 2, 3].map(level => ({
+                level,
+                image:
+                    cdnImages[`econ/pets/chicken_feed_bag_${level}`] ??
+                    getImageUrl(`econ/pets/chicken_feed_bag_${level}`),
+            })),
             original: {
                 image_inventory: "econ/pets/chicken_feed_bag",
+            },
+        },
+        {
+            id: "tool-7",
+            name: $t("csgo_tool_xpgrant"),
+            description: $t("csgo_tool_xpgrant_desc"),
+            image: cdnImages["econ/status_icons/xpgrant"] ?? getImageUrl("econ/status_icons/xpgrant"),
+            def_index: "4607",
+            original: {
+                image_inventory: "econ/status_icons/xpgrant",
+            },
+        },
+        {
+            id: "tool-8",
+            name: $t("keychain_kc_sticker_display_case"),
+            description: $t("csgo_tool_stickerdisplaycase_desc"),
+            image:
+                cdnImages["econ/keychains/sticker_display_case/kc_sticker_display_case"] ??
+                getImageUrl("econ/keychains/sticker_display_case/kc_sticker_display_case"),
+            def_index: "4000",
+            original: {
+                image_inventory: "econ/keychains/sticker_display_case/kc_sticker_display_case",
+            },
+        },
+        {
+            id: "tool-9",
+            name: $t("csgo_purchasable_xpshop_ticket"),
+            description: $t("csgo_purchasable_xpshop_ticket_desc40_0"),
+            image:
+                cdnImages["econ/status_icons/xpshopticket1"] ??
+                getImageUrl("econ/status_icons/xpshopticket1"),
+            def_index: "1354",
+            original: {
+                image_inventory: "econ/status_icons/xpshopticket1",
             },
         },
     ];

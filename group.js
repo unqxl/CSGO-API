@@ -1,6 +1,7 @@
 import fs from "fs";
 import path from "path";
 import { getLanguages, parseLanguagesArg } from "./utils/languages.js";
+import { saveTrivia } from "./utils/trivia.js";
 import { getManifestId, getImagesJsonSha } from "./services/main.js";
 
 const args = process.argv.slice(2);
@@ -34,6 +35,7 @@ const inputFilePathsTemplate = [
     "./public/api/{lang}/keychains.json",
     "./public/api/{lang}/tools.json",
     "./public/api/{lang}/pets.json",
+    "./public/api/{lang}/highlights.json",
 ];
 
 let existingManifestId = "";
@@ -63,7 +65,7 @@ if (isForce) {
     const imagesChanged = existingImagesSha !== latestImagesSha;
 
     if (!manifestChanged && !imagesChanged) {
-        console.log("No changes detected in manifest or images.json, exiting");
+        console.log("Skipping: already ran for the latest manifest and images.json. Use --force to run anyway.");
         process.exit(0);
     }
 
@@ -101,6 +103,9 @@ for (let langObj of languages) {
     fs.writeFileSync(outputFilePath, JSON.stringify(allData));
 
     console.log(`all.json for ${lang} has been generated.`);
+
+    saveTrivia(lang);
+    console.log(`trivia.json for ${lang} has been generated.`);
 }
 
 try {
